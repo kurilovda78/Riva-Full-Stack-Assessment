@@ -1,0 +1,26 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{7FAE0BAF-D6A0-46FC-BDFC-99D3555453F8}") = "InboxEngine", "InboxEngine\InboxEngine.csproj", "{33E4B8D8-3788-46D1-8D68-D75F6AA8778C}"
+EndProject
+Project("{7FAE0BAF-D6A0-46FC-BDFC-99D3555453F8}") = "InboxEngine.Tests", "InboxEngine.Tests\InboxEngine.Tests.csproj", "{61C06929-6942-443B-B1F6-C3C92F664529}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{33E4B8D8-3788-46D1-8D68-D75F6AA8778C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33E4B8D8-3788-46D1-8D68-D75F6AA8778C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33E4B8D8-3788-46D1-8D68-D75F6AA8778C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33E4B8D8-3788-46D1-8D68-D75F6AA8778C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61C06929-6942-443B-B1F6-C3C92F664529}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61C06929-6942-443B-B1F6-C3C92F664529}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61C06929-6942-443B-B1F6-C3C92F664529}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61C06929-6942-443B-B1F6-C3C92F664529}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
+
+

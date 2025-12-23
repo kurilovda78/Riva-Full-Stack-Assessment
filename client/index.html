@@ -4,13 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Inbox - Priority Sorter</title>
+
     <style>
-        /* TODO: Add your CSS styling here */
-        /* Requirements:
-           - High Priority (score > 70): Red background
-           - Low Priority (score < 30): Green background
-           - Make it visually appealing and user-friendly
-        */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #0078ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #005fcc;
+        }
+
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .email-item {
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .high-priority {
+            background-color: #ffcccc; /* light red */
+        }
+
+        .low-priority {
+            background-color: #ccffcc; /* light green */
+        }
     </style>
 </head>
 <body>
@@ -18,16 +65,16 @@
         <h1>📧 Smart Inbox</h1>
         <p class="subtitle">Priority Email Sorter</p>
 
-        <!-- TODO: Add a button to load and sort emails -->
-        
-        <!-- TODO: Add a container to display status messages (loading, success, error) -->
-        
-        <!-- TODO: Add a container to display the sorted emails -->
+        <button onclick="loadAndSortEmails()">Load & Sort Emails</button>
+
+        <div id="status"></div>
+
+        <div id="results"></div>
     </div>
 
     <script>
-        // TODO: Define the API URL (e.g., 'http://localhost:5000/api/inbox/sort')
-        const API_URL = '';
+        // Set your API URL here
+        const API_URL = 'http://localhost:5000/api/inbox/sort';
 
         // Mock email data for testing
         const mockEmails = [
@@ -53,29 +100,107 @@
                 "isVIP": false
             }
         ];
+        // Mock email data crafted to stress‑test the API’s resiliency against messy or incomplete real‑world inputs.
+        // const mockEmails = [
+        //     {
+        //         "sender": "boss@company.com",
+        //         "subject": "URGENT: Production DB Down",
+        //         "body": null,
+        //         "receivedAt": "2023-10-27T10:00:00Z",
+        //         "isVIP": true
+        //     },
+        //     {
+        //         "sender": "marketing@store.com",
+        //         "subject": null,
+        //         "body": "Click here to unsubscribe.",
+        //         "receivedAt": "2023-10-27T09:00:00Z",
+        //         "isVIP": false
+        //     },
+        //     {
+        //         "sender": "client@example.com",
+        //         "subject": "Question about invoice",
+        //         "body": "Can we meet later?",
+        //         "receivedAt": "2023-10-26T10:00:00Z",
+        //         "isVIP": null
+        //     }
+        // ];
 
-        // TODO: Implement the function to load and sort emails
-        // This function should:
-        // 1. Send a POST request to the API_URL with the mockEmails data
-        // 2. Handle the response (sorted emails with PriorityScore)
-        // 3. Display the emails in the UI
-        // 4. Show appropriate status messages (loading, success, error)
-        // 5. Apply visual styling based on priority score (red for > 70, green for < 30)
-        
         async function loadAndSortEmails() {
-            // TODO: Implement this function
-            throw new Error("Function not implemented");
+            const status = document.getElementById('status');
+            const results = document.getElementById('results');
+
+            status.textContent = "Loading...";
+            results.innerHTML = "";
+
+            // Update timestamps dynamically to create more variation in the output.
+            updateMockEmailTimes();
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(mockEmails)
+                });
+
+                if (!response.ok) {
+                    throw new Error("API returned an error");
+                }
+
+                const sortedEmails = await response.json();
+
+                status.textContent = "Emails sorted successfully!";
+                displayEmails(sortedEmails);
+
+            } catch (error) {
+                status.textContent = "Error: " + error.message;
+            }
         }
 
-        // TODO: Implement a function to display emails in the UI
-        // Should show: Subject, Sender, and Priority Score
-        // Apply color coding based on score
-        
+
         function displayEmails(emails) {
-            // TODO: Implement this function
+            const results = document.getElementById('results');
+            results.innerHTML = "";
+
+            emails.forEach(email => {
+                const div = document.createElement('div');
+                div.classList.add('email-item');
+
+                // Apply priority color coding
+                if (email.priorityScore > 70) {
+                    div.classList.add('high-priority');
+                } else if (email.priorityScore < 30) {
+                    div.classList.add('low-priority');
+                }
+
+                div.innerHTML = `
+                    <strong>Subject:</strong> ${escapeHtml(email.subject)}<br>
+                    <strong>Sender:</strong> ${escapeHtml(email.sender)}<br>
+                    <strong>Priority Score:</strong> ${email.priorityScore}
+                `;
+
+                results.appendChild(div);
+            });
         }
 
-        // TODO: Add any helper functions you need (e.g., HTML escaping, date formatting)
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function updateMockEmailTimes() {
+            const now = new Date();
+
+            // First email: 15 minutes old
+            mockEmails[0].receivedAt = new Date(now.getTime() - 15 * 60 * 1000).toISOString();
+
+            // Second email: 1 hour old
+            mockEmails[1].receivedAt = new Date(now.getTime() - 60 * 60 * 1000).toISOString();
+
+            // Third email: 2 days old
+            mockEmails[2].receivedAt = new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString();
+        }
+
     </script>
 </body>
 </html>
